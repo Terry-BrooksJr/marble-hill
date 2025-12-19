@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Directory - Marble Hill Association</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .stats-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .stats-bar h2 {
+            color: #667eea;
+            font-size: 24px;
+        }
+
+        .stats-bar p {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .action-buttons {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .resource-card h3 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .resource-card .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .resource-details {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        .detail-item {
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: start;
+            gap: 8px;
+        }
+
+        .detail-item strong {
+            color: #333;
+            min-width: 80px;
+        }
+
+        .detail-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .detail-item a:hover {
+            text-decoration: underline;
+        }
+
+        .hours-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .hours-section h4 {
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .day-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .hours-value {
+            color: #666;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .category-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .eligibility-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 3px;
+            font-size: 13px;
+            color: #856404;
+        }
+
+        .footer {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            color: #666;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* MOCKUP Watermark */
+        .mockup-watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ff9800;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        body {
+            padding-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mockup-watermark">
+        ⚠️ MOCKUP - NOT PRODUCTION DATA - FOR DEMONSTRATION PURPOSES ONLY ⚠️
+    </div>
+    <div class="container">
+        <div class="header">
+            <h1>Marble Hill Association Resource Directory</h1>
+            <p>Comprehensive guide to community resources and services in the Bronx</p>
+        </div>
+
+        <div class="stats-bar">
+            <h2>{{ resources|length }} Available Resources</h2>
+            <p>Browse our complete directory of community services, programs, and assistance</p>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{% url 'client_eligibility_form' %}" class="btn btn-primary">Check Your Eligibility</a>
+            <a href="/" class="btn btn-secondary">Return to Home</a>
+        </div>
+
+        <div class="resources-grid">
+            {% for resource in resources %}
+                <div class="resource-card">
+                    <h3>{{ resource.name }}</h3>
+
+                    {% if resource.categories.all %}
+                        <div class="categories">
+                            {% for category in resource.categories.all %}
+                                <span class="category-tag">{{ category.name }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <p class="description">{{ resource.description }}</p>
+
+                    <div class="resource-details">
+                        <div class="detail-item">
+                            <strong>Address:</strong>
+                            <span>
+                                {{ resource.street_address }}{% if resource.street_address2 %}, {{ resource.street_address2 }}{% endif %}<br>
+                                {{ resource.city }}, {{ resource.state }} {{ resource.zip_code }}
+                            </span>
+                        </div>
+
+                        <div class="detail-item">
+                            <strong>Phone:</strong>
+                            <a href="tel:{{ resource.phone_number }}">{{ resource.phone_number }}</a>
+                        </div>
+
+                        <div class="detail-item">
+                            <strong>Email:</strong>
+                            <a href="mailto:{{ resource.email }}">{{ resource.email }}</a>
+                        </div>
+
+                        {% if resource.website %}
+                            <div class="detail-item">
+                                <strong>Website:</strong>
+                                <a href="{{ resource.website }}" target="_blank" rel="noopener">Visit Website →</a>
+                            </div>
+                        {% endif %}
+
+                        {% if resource.contact_person %}
+                            <div class="detail-item">
+                                <strong>Contact:</strong>
+                                <span>{{ resource.contact_person }}</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="hours-section">
+                            <h4>Operating Hours</h4>
+                            <div class="hours-grid">
+                                {% if resource.monday_hours %}
+                                    <span class="day-label">Monday:</span>
+                                    <span class="hours-value">{{ resource.monday_hours }}</span>
+                                {% endif %}
+                                {% if resource.tuesday_hours %}
+                                    <span class="day-label">Tuesday:</span>
+                                    <span class="hours-value">{{ resource.tuesday_hours }}</span>
+                                {% endif %}
+                                {% if resource.wednesday_hours %}
+                                    <span class="day-label">Wednesday:</span>
+                                    <span class="hours-value">{{ resource.wednesday_hours }}</span>
+                                {% endif %}
+                                {% if resource.thursday_hours %}
+                                    <span class="day-label">Thursday:</span>
+                                    <span class="hours-value">{{ resource.thursday_hours }}</span>
+                                {% endif %}
+                                {% if resource.friday_hours %}
+                                    <span class="day-label">Friday:</span>
+                                    <span class="hours-value">{{ resource.friday_hours }}</span>
+                                {% endif %}
+                                {% if resource.saturday_hours %}
+                                    <span class="day-label">Saturday:</span>
+                                    <span class="hours-value">{{ resource.saturday_hours }}</span>
+                                {% endif %}
+                                {% if resource.sunday_hours %}
+                                    <span class="day-label">Sunday:</span>
+                                    <span class="hours-value">{{ resource.sunday_hours }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {% if resource.eligibility_requirements.additional_criteria %}
+                            <div class="eligibility-info">
+                                <strong>Eligibility:</strong> {{ resource.eligibility_requirements.additional_criteria }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                    <p style="color: #666; font-size: 18px;">No resources available at this time.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer">
+            <p>
+                <strong>Marble Hill Association</strong><br>
+                Serving Our Community Since 1995<br>
+                Questions? Contact us at info@marblehill.org or call (555) 123-4567
+            </p>
+        </div>
+    </div>
+</body>
+</html>

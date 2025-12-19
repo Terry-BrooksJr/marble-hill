@@ -1,0 +1,18 @@
+[project]
+name = "marble-hill"
+version = "0.1.0"
+description = "Mockup of community resource retetival tool"
+authors = [
+    {name = "Terry A. Brooks",email = "terry.arthur@brooksjr.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django (>=6.0,<7.0)",
+    "psycopg-binary (>=3.3.2,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
