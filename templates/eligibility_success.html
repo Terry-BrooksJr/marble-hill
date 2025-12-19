@@ -274,17 +274,22 @@
                 <div class="resources-container">
                     <h2 style="color: #667eea; margin-bottom: 20px;">Your Matching Resources</h2>
                     {% for resource in matching_resources %}
-                        <div class="resource-card">
-                            <h3>{{ resource.name }}</h3>
-                            <p>{{ resource.description|truncatewords:30 }}</p>
-                            <div class="resource-contact">
-                                <span><strong>Phone:</strong> {{ resource.phone_number }}</span>
-                                <span><strong>Email:</strong> {{ resource.email }}</span>
+                        <a href="{% url 'resource_detail' resource.id %}" style="text-decoration: none; color: inherit;">
+                            <div class="resource-card">
+                                <h3>{{ resource.name }}</h3>
+                                <p>{{ resource.description|truncatewords:30 }}</p>
+                                <div class="resource-contact">
+                                    <span><strong>Phone:</strong> {{ resource.phone_number }}</span>
+                                    <span><strong>Email:</strong> {{ resource.email }}</span>
+                                </div>
+                                <div class="resource-contact">
+                                    <span><strong>Address:</strong> {{ resource.street_address }}, {{ resource.city }}, {{ resource.state }} {{ resource.zip_code }}</span>
+                                </div>
+                                <div style="margin-top: 15px; color: #667eea; font-weight: 600; text-align: right;">
+                                    View Details →
+                                </div>
                             </div>
-                            <div class="resource-contact">
-                                <span><strong>Address:</strong> {{ resource.street_address }}, {{ resource.city }}, {{ resource.state }} {{ resource.zip_code }}</span>
-                            </div>
-                        </div>
+                        </a>
                     {% endfor %}
                 </div>
             {% endif %}
@@ -293,18 +298,9 @@
                 <strong>What happens next?</strong>
                 <p>
                     A confirmation email has been sent to <strong>{{ applicant_email }}</strong>.
-                    Our team will review your application and contact you within 2-3 business days
-                    with information about resources and programs you may be eligible for.
                 </p>
             </div>
 
-            <div class="info-box">
-                <strong>Need immediate assistance?</strong>
-                <p>
-                    If you need urgent help, please call our hotline at (555) 123-4567
-                    or visit our office Monday through Friday, 9:00 AM - 5:00 PM.
-                </p>
-            </div>
 
             <div class="action-buttons">
                 <a href="{% url 'client_eligibility_form' %}" class="btn btn-secondary">Submit Another Application</a>
@@ -314,8 +310,7 @@
 
         <div class="footer">
             <p>
-                Marble Hill Association | Serving Our Community Since 1995<br>
-                Questions? Contact us at info@marblehill.org
+                Marble Hill Association <br>
             </p>
         </div>
     </div>

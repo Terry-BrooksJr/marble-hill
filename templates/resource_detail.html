@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resource.name }} - Marble Hill Association</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 2px solid #667eea;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(-3px);
+        }
+
+        .resource-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .resource-header h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .category-tag {
+            background: rgba(255,255,255,0.25);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .content-section h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item .value {
+            color: #555;
+            font-size: 15px;
+            word-break: break-word;
+        }
+
+        .info-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .day-hours {
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .day-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .hours-value {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .closed {
+            color: #e74c3c;
+            font-style: italic;
+        }
+
+        .eligibility-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .eligibility-box h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .eligibility-criteria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .criteria-item {
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .criteria-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .quick-contact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .quick-contact h3 {
+            margin-bottom: 15px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .contact-btn {
+            background: white;
+            color: #667eea;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .contact-btn:hover {
+            background: #f8f9fa;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .resource-header h1 {
+                font-size: 24px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* MOCKUP Watermark */
+        .mockup-watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ff9800;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        body {
+            padding-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mockup-watermark">
+        ⚠️ MOCKUP - NOT PRODUCTION DATA - FOR DEMONSTRATION PURPOSES ONLY ⚠️
+    </div>
+
+    <div class="container">
+        <a href="javascript:history.back()" class="back-button">← Back</a>
+
+        <div class="resource-header">
+            <h1>{{ resource.name }}</h1>
+            {% if resource.categories.all %}
+                <div class="categories">
+                    {% for category in resource.categories.all %}
+                        <span class="category-tag">{{ category.name }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Description Section -->
+        <div class="content-section">
+            <h2>About This Resource</h2>
+            <p class="description">{{ resource.description }}</p>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="content-section">
+            <h2>Contact Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Phone Number</label>
+                    <div class="value">
+                        <a href="tel:{{ resource.phone_number }}">{{ resource.phone_number }}</a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <label>Email Address</label>
+                    <div class="value">
+                        <a href="mailto:{{ resource.email }}">{{ resource.email }}</a>
+                    </div>
+                </div>
+
+                {% if resource.website %}
+                    <div class="info-item">
+                        <label>Website</label>
+                        <div class="value">
+                            <a href="{{ resource.website }}" target="_blank" rel="noopener">Visit Website →</a>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if resource.contact_person %}
+                    <div class="info-item">
+                        <label>Contact Person</label>
+                        <div class="value">{{ resource.contact_person }}</div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Location Section -->
+        <div class="content-section">
+            <h2>Location</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Street Address</label>
+                    <div class="value">
+                        {{ resource.street_address }}
+                        {% if resource.street_address2 %}
+                            <br>{{ resource.street_address2 }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <label>City, State & Zip</label>
+                    <div class="value">{{ resource.city }}, {{ resource.state }} {{ resource.zip_code }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operating Hours Section -->
+        <div class="content-section">
+            <h2>Operating Hours</h2>
+            <div class="hours-grid">
+                {% if resource.monday_hours %}
+                    <div class="day-hours">
+                        <span class="day-label">Monday</span>
+                        <span class="hours-value {% if resource.monday_hours == 'Closed' %}closed{% endif %}">
+                            {{ resource.monday_hours }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if resource.tuesday_hours %}
+                    <div class="day-hours">
+                        <span class="day-label">Tuesday</span>
+                        <span class="hours-value {% if resource.tuesday_hours == 'Closed' %}closed{% endif %}">
+                            {{ resource.tuesday_hours }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if resource.wednesday_hours %}
+                    <div class="day-hours">
+                        <span class="day-label">Wednesday</span>
+                        <span class="hours-value {% if resource.wednesday_hours == 'Closed' %}closed{% endif %}">
+                            {{ resource.wednesday_hours }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if resource.thursday_hours %}
+                    <div class="day-hours">
+                        <span class="day-label">Thursday</span>
+                        <span class="hours-value {% if resource.thursday_hours == 'Closed' %}closed{% endif %}">
+                            {{ resource.thursday_hours }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if resource.friday_hours %}
+                    <div class="day-hours">
+                        <span class="day-label">Friday</span>
+                        <span class="hours-value {% if resource.friday_hours == 'Closed' %}closed{% endif %}">
+                            {{ resource.friday_hours }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if resource.saturday_hours %}
+                    <div class="day-hours">
+                        <span class="day-label">Saturday</span>
+                        <span class="hours-value {% if resource.saturday_hours == 'Closed' %}closed{% endif %}">
+                            {{ resource.saturday_hours }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                {% if resource.sunday_hours %}
+                    <div class="day-hours">
+                        <span class="day-label">Sunday</span>
+                        <span class="hours-value {% if resource.sunday_hours == 'Closed' %}closed{% endif %}">
+                            {{ resource.sunday_hours }}
+                        </span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Eligibility Requirements Section -->
+        <div class="content-section">
+            <h2>Eligibility Requirements</h2>
+            <div class="eligibility-box">
+                <h3>{{ resource.eligibility_requirements.name }}</h3>
+                <div class="eligibility-criteria">
+                    {% if resource.eligibility_requirements.age_min or resource.eligibility_requirements.age_max %}
+                        <div class="criteria-item">
+                            <strong>Age Requirements:</strong>
+                            {% if resource.eligibility_requirements.age_min and resource.eligibility_requirements.age_max %}
+                                {{ resource.eligibility_requirements.age_min }} - {{ resource.eligibility_requirements.age_max }} years
+                            {% elif resource.eligibility_requirements.age_min %}
+                                {{ resource.eligibility_requirements.age_min }}+ years
+                            {% elif resource.eligibility_requirements.age_max %}
+                                Up to {{ resource.eligibility_requirements.age_max }} years
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    {% if resource.eligibility_requirements.income_limit_min or resource.eligibility_requirements.income_limit_max %}
+                        <div class="criteria-item">
+                            <strong>Income Range:</strong>
+                            {% if resource.eligibility_requirements.income_limit_min and resource.eligibility_requirements.income_limit_max %}
+                                ${{ resource.eligibility_requirements.income_limit_min|floatformat:0 }} - ${{ resource.eligibility_requirements.income_limit_max|floatformat:0 }}
+                            {% elif resource.eligibility_requirements.income_limit_min %}
+                                ${{ resource.eligibility_requirements.income_limit_min|floatformat:0 }} minimum
+                            {% elif resource.eligibility_requirements.income_limit_max %}
+                                Up to ${{ resource.eligibility_requirements.income_limit_max|floatformat:0 }}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    {% if resource.eligibility_requirements.family_size_min or resource.eligibility_requirements.family_size_max %}
+                        <div class="criteria-item">
+                            <strong>Family Size:</strong>
+                            {% if resource.eligibility_requirements.family_size_min and resource.eligibility_requirements.family_size_max %}
+                                {{ resource.eligibility_requirements.family_size_min }} - {{ resource.eligibility_requirements.family_size_max }} members
+                            {% elif resource.eligibility_requirements.family_size_min %}
+                                {{ resource.eligibility_requirements.family_size_min }}+ members
+                            {% elif resource.eligibility_requirements.family_size_max %}
+                                Up to {{ resource.eligibility_requirements.family_size_max }} members
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <div class="criteria-item">
+                        <strong>Education Level:</strong>
+                        {{ resource.eligibility_requirements.education_level }}
+                    </div>
+
+                    <div class="criteria-item">
+                        <strong>Employment Status:</strong>
+                        {{ resource.eligibility_requirements.employment_status }}
+                    </div>
+
+                    <div class="criteria-item">
+                        <strong>Location:</strong>
+                        {{ resource.eligibility_requirements.location }}
+                    </div>
+                </div>
+
+                {% if resource.eligibility_requirements.additional_criteria %}
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(133,100,4,0.2);">
+                        <strong style="display: block; margin-bottom: 10px; color: #856404;">Additional Criteria:</strong>
+                        <p style="color: #856404; line-height: 1.6;">{{ resource.eligibility_requirements.additional_criteria }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Contact Section -->
+        <div class="quick-contact">
+            <h3>Ready to Get Started?</h3>
+            <p>Contact this resource directly to learn more or schedule an appointment</p>
+            <div class="contact-buttons">
+                <a href="tel:{{ resource.phone_number }}" class="contact-btn">📞 Call Now</a>
+                <a href="mailto:{{ resource.email }}" class="contact-btn">✉️ Send Email</a>
+                {% if resource.website %}
+                    <a href="{{ resource.website }}" target="_blank" rel="noopener" class="contact-btn">🌐 Visit Website</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="{% url 'resource_list' %}" class="btn btn-secondary">Browse All Resources</a>
+            <a href="{% url 'client_eligibility_form' %}" class="btn btn-primary">Check Your Eligibility</a>
+        </div>
+    </div>
+</body>
+</html>

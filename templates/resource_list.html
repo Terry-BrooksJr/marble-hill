@@ -270,7 +270,7 @@
     <div class="container">
         <div class="header">
             <h1>Marble Hill Association Resource Directory</h1>
-            <p>Comprehensive guide to community resources and services in the Bronx</p>
+            <p>Comprehensive guide to community resources and services in the Marble Hill Community in Baltimore, Maryland</p>
         </div>
 
         <div class="stats-bar">
@@ -370,6 +370,10 @@
                                 <strong>Eligibility:</strong> {{ resource.eligibility_requirements.additional_criteria }}
                             </div>
                         {% endif %}
+
+                        <a href="{% url 'resource_detail' resource.id %}" style="display: block; margin-top: 15px; padding: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; text-decoration: none; border-radius: 5px; font-weight: 600; transition: transform 0.2s ease;">
+                            View Full Details →
+                        </a>
                     </div>
                 </div>
             {% empty %}
@@ -382,8 +386,6 @@
         <div class="footer">
             <p>
                 <strong>Marble Hill Association</strong><br>
-                Serving Our Community Since 1995<br>
-                Questions? Contact us at info@marblehill.org or call (555) 123-4567
             </p>
         </div>
     </div>

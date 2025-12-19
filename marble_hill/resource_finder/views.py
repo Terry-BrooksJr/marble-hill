@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .forms import ClientEligibilityForm, ResourceForm
 from .models import Resource, EligibilityRequirements
@@ -128,3 +128,22 @@ def resource_list_view(request):
     }
 
     return render(request, 'resource_list.html', context)
+
+
+def resource_detail_view(request, resource_id):
+    """
+    View to display detailed information about a specific resource.
+
+    Args:
+        resource_id: The ID of the resource to display
+    """
+    resource = get_object_or_404(
+        Resource.objects.select_related('eligibility_requirements').prefetch_related('categories'),
+        id=resource_id
+    )
+
+    context = {
+        'resource': resource,
+    }
+
+    return render(request, 'resource_detail.html', context)
