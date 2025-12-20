@@ -320,7 +320,10 @@
             {% if resource.categories.all %}
                 <div class="categories">
                     {% for category in resource.categories.all %}
-                        <span class="category-tag">{{ category.name }}</span>
+                        <span style="background:{{ category.color }};padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;">{{ category.name }}</span>
                     {% endfor %}
                 </div>
             {% endif %}

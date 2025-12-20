@@ -47,6 +47,7 @@ class Resource(models.Model):
 class ResourceCategory(models.Model):
     name = models.CharField(max_length=100)
     resources = models.ManyToManyField(Resource, related_name='categories')
+    color = models.CharField(max_length=12)  # Assuming hex color codes
 
     def __str__(self) -> str:
         return str(self.name)
